@@ -1,0 +1,46 @@
+{
+    "version": "1.0.0",
+    "homepage": "https://github.com/nativescript-community/speech-transcription#readme",
+    "bugs": {
+        "url": "https://github.com/nativescript-community/speech-transcription/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/nativescript-community/speech-transcription.git"
+    },
+    "license": "Apache-2.0",
+    "author": "",
+    "scripts": {
+        "build": "lerna run build",
+        "build.all": "npm run build",
+        "build.android": "cd ./native/android && ./gradlew --no-daemon assembleRelease && cp speechtranscription/build/outputs/aar/speechtranscription-release.aar ../../packages/speech-transcription/platforms/android/speech_transcription.aar",
+        "clean": "rimraf -g 'packages/**/*.d.ts' 'packages/**/*.tsbuildinfo' 'packages/*/*.js' 'packages/*/!(platforms)/**/*.js' 'packages/**/*.mjs' 'packages/**/*.js.map' 'packages/**/*.mjs.map' 'packages/**/*.metada'",
+        "commitmsg": "commitlint -e $GIT_PARAMS",
+        "postinstall": "npm run setup",
+        "readme": "lerna run readme && node ./tools/readme.js",
+        "setup": "npm run submodules && ts-patch install",
+        "submodules": "git submodule update --init --recursive",
+        "update": "node ./tools/update.js",
+        "sync": "node ./tools/sync.mjs",
+        "fullclean": "npm run clean && rimraf -g 'packages/**/node_modules' 'demo-*/hooks' 'demo-*/node_modules' 'package-lock.json' 'pnpm-lock.yaml' 'node_modules'"
+    },
+    "commitlint": {
+        "extends": [
+            "@commitlint/config-conventional"
+        ]
+    },
+    "dependencies": {
+        "@nativescript-community/plugin-seed-tools": "portal:tools"
+    },
+    "workspaces": [
+        "packages/*",
+        "demo*"
+    ],
+    "engines": {
+        "npm": "please use yarn or pnpm",
+        "yarn": ">=1.19.1",
+        "pnpm": ">=7.0.0",
+        "node": "^14.20.0 || ^16.13.0 || >=18.10.0"
+    },
+    "packageManager": "yarn@4.10.2"
+}

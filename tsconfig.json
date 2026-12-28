@@ -1,0 +1,9 @@
+{
+    "extends": "./tools/tsconfig",
+    "compilerOptions": {
+        "paths": {
+            "@nativescript-community/speech-transcription": ["src/speech-transcription"],
+            "@nativescript-community/speech-transcription/*": ["src/speech-transcription/*"]
+        }
+    }
+}

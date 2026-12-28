@@ -1,0 +1,45 @@
+{
+    "name": "@nativescript-community/speech-transcription",
+    "version": "0.0.1",
+    "description": "Transcribe audio files to timed text, in the background. whisper.cpp on Android, Apple Speech on iOS.",
+    "main": "./index",
+    "sideEffects": false,
+    "typings": "./index.d.ts",
+    "scripts": {
+        "build": "npm run tsc && npm run readme",
+        "build.all": "npm run build",
+        "readme": "readme generate -c ../../tools/readme/blueprint.json",
+        "tsc": "cpy '**/*.d.ts' '../../packages/speech-transcription' --parents --cwd=../../src/speech-transcription && tsc --build",
+        "clean": "bin/rimraf ./*.d.ts ./*.js ./*.js.map ./*.tsbuildinfo ./*.mjs ./*.mjs.map"
+    },
+    "nativescript": {
+        "platforms": {
+            "android": "8.0.0",
+            "ios": "8.0.0"
+        }
+    },
+    "keywords": [
+        "NativeScript",
+        "JavaScript",
+        "Android",
+        "iOS",
+        "speech to text",
+        "transcription",
+        "whisper",
+        "lyrics",
+        "nativescript-community"
+    ],
+    "author": {
+        "name": "Martin Guillon",
+        "email": "martin@akylas.fr"
+    },
+    "bugs": {
+        "url": "https://github.com/nativescript-community/speech-transcription/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/nativescript-community/speech-transcription"
+    },
+    "license": "Apache-2.0",
+    "readmeFilename": "README.md"
+}
