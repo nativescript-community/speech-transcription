@@ -12,6 +12,11 @@ on:
         - patch
         - minor
         - major
+      runner:
+        description: "Build iOS and Catalyst on the self-hosted macOS runner"
+        default: false
+        required: false
+        type: boolean
 
 jobs:
   release:
@@ -19,7 +24,7 @@ jobs:
       contents: write
       id-token: write
     # macOS builds iOS native libraries; a plugin that does not need it can set the repository variable RELEASE_RUNNER (e.g. ubuntu-latest)
-    runs-on: ${{ vars.RELEASE_RUNNER || 'macos-latest' }}
+    runs-on: ${{ inputs.runner && 'self-hosted-mbpro' || (vars.RELEASE_RUNNER || 'macos-26') }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
