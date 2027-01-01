@@ -41,5 +41,8 @@
         "url": "https://github.com/nativescript-community/speech-transcription"
     },
     "license": "Apache-2.0",
-    "readmeFilename": "README.md"
+    "readmeFilename": "README.md",
+    "publishConfig": {
+        "access": "public"
+    }
 }
