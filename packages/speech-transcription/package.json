@@ -1,7 +1,7 @@
 {
     "name": "@nativescript-community/speech-transcription",
     "version": "0.0.1",
-    "description": "Transcribe audio files to timed text, in the background. whisper.cpp on Android, Apple Speech on iOS.",
+    "description": "Transcribe audio files to timed text, in the background. whisper.cpp on Android and iOS.",
     "main": "./index",
     "sideEffects": false,
     "typings": "./index.d.ts",
