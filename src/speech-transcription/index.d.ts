@@ -2,14 +2,12 @@ export * from './index.common';
 import { TranscribeOptions, TranscriptionTask } from './index.common';
 
 /**
- * Whether transcription can run on this device.
- * iOS: a speech recognizer exists for `language`. Android: the native library loaded.
+ * Whether transcription can run on this device: the whisper native library is part of the app.
  */
 export function isAvailable(language?: string): Promise<boolean>;
 
 /**
- * Asks for the permissions needed to transcribe.
- * iOS: speech recognition authorization. Android: nothing is needed, always resolves `true`.
+ * Asks for the permissions needed to transcribe: nothing is needed with whisper, always resolves `true`.
  */
 export function requestPermission(): Promise<boolean>;
 
